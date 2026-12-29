@@ -43,6 +43,10 @@ export function useStore() {
     )
   }, [])
 
+  const rename = useCallback((players: string[]) => {
+    setData((d) => (d.current ? { ...d, current: { ...d.current, players } } : d))
+  }, [])
+
   const finish = useCallback(() => {
     setData((d) =>
       d.current
@@ -59,5 +63,5 @@ export function useStore() {
     setData((d) => ({ ...d, history: d.history.filter((m) => m.id !== id) }))
   }, [])
 
-  return { ...data, start, updateEntry, finish, discard, remove }
+  return { ...data, start, updateEntry, rename, finish, discard, remove }
 }
