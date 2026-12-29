@@ -45,8 +45,9 @@ export interface Messages {
     noTricks: string
   }
   finish: string
-  discard: string
-  discardConfirm: string
+  players: string
+  done: string
+  newMatchConfirm: string
   emptyHistory: string
   remove: string
   removeConfirm: string
@@ -134,8 +135,9 @@ export const messages: Record<Locale, Messages> = {
       noTricks: 'tricks missing',
     },
     finish: 'Finish match',
-    discard: 'Discard',
-    discardConfirm: 'Discard this match? It will not be saved to the history.',
+    players: 'Players',
+    done: 'Done',
+    newMatchConfirm: 'Start a new match? What you entered in this one will be lost.',
     emptyHistory: 'No finished matches yet.',
     remove: 'Delete',
     removeConfirm: 'Delete this match from the history?',
@@ -221,8 +223,9 @@ export const messages: Record<Locale, Messages> = {
       noTricks: 'faltan bazas',
     },
     finish: 'Terminar partida',
-    discard: 'Descartar',
-    discardConfirm: '¿Descartar esta partida? No queda en el historial.',
+    players: 'Jugadores',
+    done: 'Listo',
+    newMatchConfirm: '¿Empezar una partida nueva? Se pierde lo anotado en esta.',
     emptyHistory: 'Todavía no hay partidas terminadas.',
     remove: 'Borrar',
     removeConfirm: '¿Borrar esta partida del historial?',

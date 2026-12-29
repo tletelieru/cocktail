@@ -106,6 +106,38 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: '7♣ de Ana' })).toHaveProperty('disabled', false)
   })
 
+  it('renames players and keeps the points', async () => {
+    const user = await startFour()
+    await user.click(screen.getByRole('button', { name: 'Última de Ana' }))
+    await user.click(screen.getByRole('button', { name: 'Jugadores' }))
+    const name = screen.getByLabelText('Nombre jugador 2')
+    await user.clear(name)
+    await user.type(name, 'Beto')
+    await user.click(screen.getByRole('button', { name: 'Listo' }))
+    expect(screen.getByRole('button', { name: 'Última de Ana' }).getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getByRole('button', { name: 'Última de Beto' })).toBeTruthy()
+  })
+
+  it('goes back to setup with the same players and can change to 3', async () => {
+    const user = await startFour()
+    await user.click(screen.getByRole('button', { name: 'Nueva partida' }))
+    expect((screen.getByLabelText('Nombre jugador 1') as HTMLInputElement).value).toBe('Ana')
+    await user.click(screen.getByRole('button', { name: '3 jugadores' }))
+    await user.click(screen.getByRole('button', { name: 'Empezar' }))
+    expect(screen.getByRole('status').textContent).toContain('−370')
+  })
+
+  it('asks before losing entered points', async () => {
+    const user = await startFour()
+    await user.click(screen.getByRole('button', { name: 'Última de Ana' }))
+    window.confirm = () => false
+    await user.click(screen.getByRole('button', { name: 'Nueva partida' }))
+    expect(screen.getByRole('button', { name: 'Última de Ana' })).toBeTruthy()
+    window.confirm = () => true
+    await user.click(screen.getByRole('button', { name: 'Nueva partida' }))
+    expect(screen.getByRole('button', { name: 'Empezar' })).toBeTruthy()
+  })
+
   it('keeps the seven of clubs with a single owner', async () => {
     const user = await startFour()
     await user.click(screen.getByRole('button', { name: '7♣ de Ana' }))
