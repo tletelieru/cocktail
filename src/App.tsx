@@ -32,6 +32,7 @@ export default function App() {
     pickTextSize(localStorage.getItem(textSizeKey)),
   )
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [lastPlayers, setLastPlayers] = useState<string[]>()
   const t = messages[locale]
 
   useEffect(() => {
@@ -99,10 +100,14 @@ export default function App() {
               store.finish()
               setView('history')
             }}
-            onDiscard={store.discard}
+            onRename={store.rename}
+            onNew={() => {
+              setLastPlayers(store.current?.players)
+              store.discard()
+            }}
           />
         ) : (
-          <Setup lastPlayers={store.history[0]?.players} onStart={store.start} />
+          <Setup lastPlayers={lastPlayers ?? store.history[0]?.players} onStart={store.start} />
         )}
         <Footer />
       </div>
